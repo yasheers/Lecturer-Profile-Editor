@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lecturer Profile Editor</title>
+ <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <!-- Sidebar -->
+    <aside class="side" aria-label="Section navigation">
+      <h2>Sections</h2>
+      <ul class="toc">
+        <li><a href="#identity">Identity</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#bio">Biography</a></li>
+        <li><a href="#positions">Positions & Affiliation</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#interests">Research Interests</a></li>
+        <li><a href="#pubs">Publications</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#awards">Awards & Grants</a></li>
+        <li><a href="#service">Service & Memberships</a></li>
+        <li><a href="#links">Profiles & Links</a></li>
+        <li><a href="#consent">Visibility & Consent</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main form -->
+    <main class="card">
+      <header>
+        <h1 class="section-title">Lecturer Profile Editor</h1>
+        <p class="hint">Fill in the fields below, then choose <strong>Save Draft</strong> or <strong>Save &amp; Publish</strong>.</p>
+      </header>
+
+      <form action="/save-lecturer" method="post" enctype="multipart/form-data">
+        
+        <!-- Identity -->
+        <fieldset id="identity">
+          <legend>Identity</legend>
+          <div class="row">
+            <div class="col-6">
+              <label for="first_name">First name</label>
+              <input id="first_name" name="first_name" type="text" placeholder="Aisha" required />
+            </div>
+            <div class="col-6">
+              <label for="last_name">Last name</label>
+              <input id="last_name" name="last_name" type="text" placeholder="Rahman" required />
+            </div>
+            <div class="col-6">
+              <label for="title">Academic title</label>
+              <select id="title" name="title">
+                <option value="">Select…</option>
+                <option>Dr</option>
+                <option>Assoc. Prof.</option>
+                <option>Prof.</option>
+                <option>Ir.</option>
+                <option>Mr</option>
+                <option>Ms</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label for="pronouns">Pronouns <span class="hint">(optional)</span></label>
+              <input id="pronouns" name="pronouns" type="text" placeholder="she/her" />
+            </div>
+            <div class="col-12">
+              <label for="photo">Profile photo</label>
+              <input id="photo" name="photo" type="file" accept="image/*" />
+              <p class="hint">Recommended: square image, at least 600×600 px.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Contact -->
+        <fieldset id="contact">
+          <legend>Contact</legend>
+          <div class="row">
+            <div class="col-6">
+              <label for="email">University email</label>
+              <input id="email" name="email" type="email" placeholder="aisha.rahman@university.edu" required />
+            </div>
+            <div class="col-6">
+              <label for="phone">Phone <span class="hint">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" placeholder="+60 1X-XXXX XXXX" />
+            </div>
+            <div class="col-12">
+              <label for="office">Office location</label>
+              <input id="office" name="office" type="text" placeholder="Block E, Room 3-21" />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Biography -->
+        <fieldset id="bio">
+          <legend>Biography</legend>
+          <div class="row">
+            <div class="col-12">
+              <label for="short_bio">Short bio</label>
+              <textarea id="short_bio" name="short_bio" placeholder="1–3 sentences for the top of the page."></textarea>
+            </div>
+            <div class="col-12">
+              <label for="long_bio">Long bio</label>
+              <textarea id="long_bio" name="long_bio" placeholder="A fuller narrative: research themes, collaborations, impact, supervision."></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Positions -->
+        <fieldset id="positions">
+          <legend>Positions & Affiliation</legend>
+          <div class="row">
+            <div class="col-6">
+              <label for="dept">Department / School</label>
+              <input id="dept" name="department" type="text" placeholder="School of Computer Science" />
+            </div>
+            <div class="col-6">
+              <label for="role">Current role</label>
+              <input id="role" name="role" type="text" placeholder="Senior Lecturer" />
+            </div>
+            <div class="col-6">
+              <label for="affil">Additional affiliation <span class="hint">(optional)</span></label>
+              <input id="affil" name="affiliation" type="text" placeholder="Centre for AI Research" />
+            </div>
+            <div class="col-6">
+              <label for="start_date">In this role since <span class="hint">(optional)</span></label>
+              <input id="start_date" name="role_since" type="date" />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Education -->
+        <fieldset id="education">
+          <legend>Education</legend>
+          <div class="help">Add most recent first. One per line (e.g., “PhD, Computer Science — University of Malaya, 2022”).</div>
+          <div class="row">
+            <div class="col-12">
+              <label for="education_list">Degrees</label>
+              <textarea id="education_list" name="education_list" placeholder="PhD, ...&#10;MSc, ...&#10;BSc, ..."></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Research Interests -->
+        <fieldset id="interests">
+          <legend>Research Interests</legend>
+          <div class="row">
+            <div class="col-12">
+              <label for="interests_text">Keywords / topics</label>
+              <textarea id="interests_text" name="interests" placeholder="e.g., Natural Language Processing; Affective Computing; Learning Analytics"></textarea>
+              <p class="hint">Separate with commas or semicolons.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Publications -->
+        <fieldset id="pubs">
+          <legend>Publications</legend>
+          <div class="help">Paste references in your preferred style. One per line. You can group with mini headings like “Journal Articles”, “Conferences”, etc.</div>
+          <div class="row">
+            <div class="col-12">
+              <label for="pubs_text">Publication list</label>
+              <textarea id="pubs_text" name="publications" placeholder="Journal Articles&#10;• Doe, J. (2024) ...&#10;Conferences&#10;• Doe, J. (2023) ..."></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Teaching -->
+        <fieldset id="teaching">
+          <legend>Teaching</legend>
+          <div class="row">
+            <div class="col-6">
+              <label for="modules">Modules taught</label>
+              <textarea id="modules" name="modules" placeholder="e.g., Algorithms (CS101); Databases (CS203)"></textarea>
+            </div>
+            <div class="col-6">
+              <label for="supervision">Supervision</label>
+              <textarea id="supervision" name="supervision" placeholder="e.g., PhD (2 current), MSc (3 completed)"></textarea>
+            </div>
+            <div class="col-12">
+              <label for="teaching_interests">Teaching interests <span class="hint">(optional)</span></label>
+              <input id="teaching_interests" name="teaching_interests" type="text" placeholder="e.g., project-based learning; curriculum design" />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Awards & Grants -->
+        <fieldset id="awards">
+          <legend>Awards & Grants</legend>
+          <div class="row">
+            <div class="col-12">
+              <label for="awards_text">List</label>
+              <textarea id="awards_text" name="awards" placeholder="e.g., Best Paper Award, ICML 2024; FRGS Grant 2023–2026 (RM 250,000)"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Service & Memberships -->
+        <fieldset id="service">
+          <legend>Service & Memberships</legend>
+          <div class="row">
+            <div class="col-12">
+              <label for="service_text">Editorial boards, committees, reviews, professional bodies</label>
+              <textarea id="service_text" name="service" placeholder="e.g., IEEE Senior Member; Reviewer, TACL; Programme Committee, NeurIPS 2024"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Links -->
+        <fieldset id="links">
+          <legend>Profiles & Links</legend>
+          <div class="row">
+            <div class="col-6">
+              <label for="orcid">ORCID</label>
+              <input id="orcid" name="orcid" type="url" placeholder="https://orcid.org/0000-0000-0000-0000" />
+            </div>
+            <div class="col-6">
+              <label for="scopus">Scopus</label>
+              <input id="scopus" name="scopus" type="url" placeholder="https://www.scopus.com/authid/detail.uri?authorId=..." />
+            </div>
+            <div class="col-6">
+              <label for="gs">Google Scholar</label>
+              <input id="gs" name="google_scholar" type="url" placeholder="https://scholar.google.com/citations?user=..." />
+            </div>
+            <div class="col-6">
+              <label for="web">Personal/Group website</label>
+              <input id="web" name="website" type="url" placeholder="https://..." />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Consent -->
+        <fieldset id="consent">
+          <legend>Visibility & Consent</legend>
+          <div class="row">
+            <div class="col-12 inline">
+              <input id="show_email" name="show_email" type="checkbox" value="yes" />
+              <label for="show_email">Display my email publicly</label>
+            </div>
+            <div class="col-12 inline">
+              <input id="public_profile" name="public_profile" type="checkbox" value="yes" />
+              <label for="public_profile">Make my profile publicly visible</label>
+            </div>
+            <div class="col-12 inline">
+              <input id="agree" name="agree" type="checkbox" value="yes" required />
+              <label for="agree">I confirm the information provided is accurate.</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button type="submit" name="action" value="save_draft" class="btn">Save Draft</button>
+          <button type="submit" name="action" value="publish" class="btn btn-primary">Save &amp; Publish</button>
+          <button type="reset" class="btn btn-ghost">Reset Form</button>
+          <a class="btn" href="#identity">Back to Top</a>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>
